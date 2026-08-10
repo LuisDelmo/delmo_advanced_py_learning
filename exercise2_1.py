@@ -2,7 +2,7 @@ import tracemalloc
 from typing import NamedTuple
 
 
-csv_path = 'C:\\Users\\13234\\Documents\\advanced_python\\python-mastery\\Data\\ctabus.csv'
+csv_path = 'C://Users//13234//Documents//advanced_python//python-mastery//Data//ctabus.csv'
 
 
 # with open(csv_path,'r') as file:
@@ -17,8 +17,21 @@ class slot_rides:
         self.rides = rides
 
 
-class rides(NamedTuple):
-    route : int
-    date : str
-    daytype : str
-    rides : int
+def read_rides_as_dicts():
+    with open('C:/Users/13234/Documents/advanced_python/python-mastery/Data/ctabus.csv','r') as thisrides:
+        headers = next(thisrides)
+        
+        lines = thisrides.readlines()
+
+        rides = []
+        for line in lines:
+            line = line.replace('\n', '').split(',')
+            rides.append({'route' : line[0],
+                            'date': line[1],
+                            'daytype': line[2],
+                            'rides' : line[3]
+            })
+
+        return rides
+            
+
